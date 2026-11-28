@@ -24,4 +24,15 @@ Product Classification and Clustering Dataset
 
 ## Project Status
 
-🚧 In Development
+🚧 In Development 
+
+## Model Artifacts
+
+Trained models are generated locally and stored under:
+
+models/
+├── classification/
+├── clustering/
+└── embeddings/
+
+Model files (*.pkl) are excluded from version control.
