@@ -1,10 +1,22 @@
+# Virtual environment
 .venv/
+
+# PyCharm
+.idea/
+
+# Python
 __pycache__/
 *.pyc
 
+# Models
+models/*.pkl
+models/**/*.pkl
+
+# Processed data
 data/processed/
-models/
 
-.idea/
-
+# Databases
 *.db
+
+# Jupyter
+.ipynb_checkpoints/
