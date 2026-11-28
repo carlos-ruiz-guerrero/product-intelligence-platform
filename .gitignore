@@ -8,25 +8,18 @@
 __pycache__/
 *.pyc
 
-# Models
-models/*.pkl
-models/**/*.pkl
-
-# Processed data
-data/processed/
-
-# Databases
-*.db
-
 # Jupyter
 .ipynb_checkpoints/
 
-# Trained models
+# Models
 *.pkl
+models/**/*.pkl
 
 # Dataset
 data/raw/*.csv
 
-# Processed data
+# Processed outputs
 data/processed/*.csv
 
+# Databases
+*.db
