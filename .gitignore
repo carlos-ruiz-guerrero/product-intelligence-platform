@@ -24,5 +24,9 @@ data/processed/
 # Trained models
 *.pkl
 
-# Model artifacts
-models/**/*.pkl
+# Dataset
+data/raw/*.csv
+
+# Processed data
+data/processed/*.csv
+
