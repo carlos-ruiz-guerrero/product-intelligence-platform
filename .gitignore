@@ -20,3 +20,9 @@ data/processed/
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Trained models
+*.pkl
+
+# Model artifacts
+models/**/*.pkl
