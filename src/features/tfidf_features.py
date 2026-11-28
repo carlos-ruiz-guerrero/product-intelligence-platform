@@ -1,4 +1,6 @@
-from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.feature_extraction.text import (
+    TfidfVectorizer
+)
 
 
 def create_tfidf_features(
@@ -12,6 +14,8 @@ def create_tfidf_features(
         max_features=max_features
     )
 
-    X = vectorizer.fit_transform(texts)
+    X = vectorizer.fit_transform(
+        texts
+    )
 
     return X, vectorizer
