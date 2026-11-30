@@ -1,11 +1,19 @@
 import joblib
 
-from sklearn.model_selection import (
-    train_test_split
+import pandas as pd
+
+from sklearn.metrics import (
+    confusion_matrix
 )
 
 from src.config import (
-    MODELS_DIR
+    MODELS_DIR,
+    METRICS_DIR
+)
+
+
+from sklearn.model_selection import (
+    train_test_split
 )
 
 from src.data.loader import load_data
@@ -94,6 +102,25 @@ def main():
         y_pred
     )
 
+    METRICS_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    metrics_df = pd.DataFrame(
+        [metrics]
+    )
+
+    metrics_df.to_csv(
+        METRICS_DIR /
+        "classification_metrics.csv",
+        index=False
+    )
+
+    print(
+        "✅ Metrics saved"
+    )
+
     print("\nResults")
     print("-" * 30)
 
@@ -165,6 +192,24 @@ def main():
         "\nClassification pipeline completed."
     )
 
+    cm = confusion_matrix(
+        y_test,
+        y_pred
+    )
+
+    cm_df = pd.DataFrame(
+        cm
+    )
+
+    cm_df.to_csv(
+        METRICS_DIR /
+        "confusion_matrix.csv",
+        index=False
+    )
+
+    print(
+        "✅ Confusion matrix saved"
+    )
 
 if __name__ == "__main__":
     main()

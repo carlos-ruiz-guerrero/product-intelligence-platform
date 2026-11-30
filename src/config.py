@@ -10,3 +10,7 @@ MODELS_DIR = PROJECT_ROOT / "models"
 REPORTS_DIR = PROJECT_ROOT / "reports"
 
 DATABASE_DIR = PROJECT_ROOT / "database"
+
+METRICS_DIR = (
+    REPORTS_DIR / "metrics"
+)

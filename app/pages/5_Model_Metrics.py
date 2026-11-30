@@ -1,6 +1,43 @@
 import streamlit as st
-import plotly.express as px
 import pandas as pd
+import plotly.express as px
+
+from src.config import (
+    METRICS_DIR
+)
+
+# =====================================================
+# LOAD METRICS
+# =====================================================
+
+metrics = pd.read_csv(
+    METRICS_DIR /
+    "classification_metrics.csv"
+)
+
+accuracy = metrics.loc[
+    0,
+    "accuracy"
+]
+
+precision = metrics.loc[
+    0,
+    "precision"
+]
+
+recall = metrics.loc[
+    0,
+    "recall"
+]
+
+f1 = metrics.loc[
+    0,
+    "f1"
+]
+
+# =====================================================
+# PAGE TITLE
+# =====================================================
 
 st.title("📈 Model Metrics")
 
@@ -8,14 +45,14 @@ st.subheader(
     "Classification Performance"
 )
 
-accuracy = 0.9537
-precision = 0.9540
-recall = 0.9537
-f1 = 0.9536
+# =====================================================
+# KPI CARDS
+# =====================================================
 
 col1, col2 = st.columns(2)
 
 with col1:
+
     st.metric(
         "Accuracy",
         f"{accuracy:.2%}"
@@ -27,6 +64,7 @@ with col1:
     )
 
 with col2:
+
     st.metric(
         "Recall",
         f"{recall:.2%}"
@@ -38,6 +76,10 @@ with col2:
     )
 
 st.divider()
+
+# =====================================================
+# METRICS BAR CHART
+# =====================================================
 
 st.subheader(
     "Model Comparison"
@@ -81,6 +123,41 @@ st.plotly_chart(
     fig,
     use_container_width=True
 )
+
+st.divider()
+
+# =====================================================
+# CONFUSION MATRIX
+# =====================================================
+
+st.subheader(
+    "Confusion Matrix"
+)
+
+cm = pd.read_csv(
+    METRICS_DIR /
+    "confusion_matrix.csv"
+)
+
+fig_cm = px.imshow(
+    cm,
+    text_auto=True,
+    aspect="auto",
+    color_continuous_scale="Blues"
+)
+
+fig_cm.update_layout(
+    height=700
+)
+
+st.plotly_chart(
+    fig_cm,
+    use_container_width=True
+)
+
+# =====================================================
+# MODEL INFORMATION
+# =====================================================
 
 st.divider()
 
