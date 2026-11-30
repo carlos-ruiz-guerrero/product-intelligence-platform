@@ -1,15 +1,7 @@
 import streamlit as st
 
-from sklearn.metrics.pairwise import (
-    cosine_similarity
-)
-
-from src.data.loader import (
-    load_data
-)
-
-from src.features.tfidf_features import (
-    create_tfidf_features
+from src.utils.search_engine import (
+    find_similar_products
 )
 
 st.title(
@@ -21,12 +13,6 @@ st.markdown(
     Search for products that are
     similar to a given product title.
     """
-)
-
-df = load_data()
-
-X, vectorizer = create_tfidf_features(
-    df["clean_title"]
 )
 
 query = st.text_input(
@@ -48,35 +34,9 @@ if st.button(
 
     if query:
 
-        query_vector = (
-            vectorizer.transform(
-                [query]
-            )
-        )
-
-        similarities = (
-            cosine_similarity(
-                query_vector,
-                X
-            )
-            .flatten()
-        )
-
-        results = (
-            df.copy()
-        )
-
-        results[
-            "similarity"
-        ] = similarities
-
-        results = (
-            results
-            .sort_values(
-                "similarity",
-                ascending=False
-            )
-            .head(top_n)
+        results = find_similar_products(
+            query,
+            top_n
         )
 
         st.success(
