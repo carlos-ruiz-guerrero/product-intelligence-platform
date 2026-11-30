@@ -8,6 +8,10 @@ st.set_page_config(
 
 st.title("📦 Product Intelligence Platform")
 
+st.caption(
+        "Machine Learning Platform"
+    )
+
 st.markdown(
     """
     Machine Learning and NLP platform for:

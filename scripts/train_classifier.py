@@ -11,6 +11,10 @@ from src.config import (
     METRICS_DIR
 )
 
+from src.database.repository import (
+    insert_model_metrics
+)
+
 
 from sklearn.model_selection import (
     train_test_split
@@ -115,6 +119,19 @@ def main():
         METRICS_DIR /
         "classification_metrics.csv",
         index=False
+    )
+
+    insert_model_metrics(
+        model_name="Logistic Regression",
+        accuracy=metrics["accuracy"],
+        precision=metrics["precision"],
+        recall=metrics["recall"],
+        f1_score=metrics["f1"],
+        training_samples=X_train.shape[0]
+    )
+
+    print(
+        "✅ Metrics saved to SQLite"
     )
 
     print(

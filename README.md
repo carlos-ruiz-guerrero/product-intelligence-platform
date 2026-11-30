@@ -1,38 +1,32 @@
 # Product Intelligence Platform
 
-Machine Learning and NLP platform for:
+## Features
 
-- Product classification
-- Product clustering
-- Product matching
-- Similarity search
-- Data analytics
+- Product Classification
+- Product Clustering
+- Product Search
+- Product Matching
+- FastAPI Backend
+- Streamlit Dashboard
 
 ## Dataset
 
-UCI Machine Learning Repository:
-Product Classification and Clustering Dataset
+35,311 products
+10 categories
+306 merchants
 
-## Tech Stack
+## Model Performance
 
-- Python
-- Scikit-Learn
-- Pandas
-- FastAPI
-- Streamlit
-- SQLite
+Accuracy: 95.37%
+Precision: 95.40%
+Recall: 95.37%
+F1: 95.36%
 
-## Project Status
+## Technology Stack
 
-🚧 In Development 
-
-## Model Artifacts
-
-Trained models are generated locally and stored under:
-
-models/
-├── classification/
-├── clustering/
-└── embeddings/
-
-Model files (*.pkl) are excluded from version control.
+Python
+Scikit-Learn
+FastAPI
+Streamlit
+SQLite
+Plotly

@@ -53,19 +53,19 @@ if st.button(
         if similarity >= 0.90:
 
             st.success(
-                "✅ Very likely the same product."
+                "✅ Exact match."
             )
 
         elif similarity >= 0.70:
 
             st.info(
-                "⚠️ Potential match."
+                "⚠️ Possible match."
             )
 
         else:
 
             st.warning(
-                "❌ Likely different products."
+                "❌ Different products."
             )
 
     else:
