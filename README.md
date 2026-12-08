@@ -194,4 +194,6 @@ Dataset Statistics:
 
 ## Author
 
-Carlos Ruiz Guerrero
+Carlos Ruiz Guerrero 
+
+LinkedIn: https://www.linkedin.com/in/carlosruizguerrero/
