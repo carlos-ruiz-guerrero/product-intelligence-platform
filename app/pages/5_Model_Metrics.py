@@ -1,10 +1,17 @@
+from pathlib import Path
+import sys
+
+# Add project root to Python path
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 import streamlit as st
 import pandas as pd
 import plotly.express as px
 
-from src.config import (
-    METRICS_DIR
-)
+from src.config import METRICS_DIR
 
 # =====================================================
 # LOAD METRICS
