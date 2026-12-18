@@ -1,21 +1,13 @@
-pandas
-numpy
-scikit-learn
-matplotlib
-seaborn
-plotly
+# Streamlit dashboard
+streamlit==1.67.0
 
-streamlit
+# Data processing
+pandas==3.1.1
+numpy==2.5.5
 
-fastapi
-uvicorn
+# Machine Learning inference
+scikit-learn==1.9.1
+joblib==1.6.0
 
-sqlalchemy
-
-sentence-transformers
-hdbscan
-umap-learn
-
-joblib
-pytest
-jupyter
+# Charts
+plotly==7.2.0
